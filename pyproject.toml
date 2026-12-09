@@ -1,0 +1,13 @@
+[project]
+name = "task6-used-cars"
+version = "0.1.0"
+description = "Задание 6: разведывательный анализ датасета объявлений о продаже подержанных автомобилей"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.14",
+    "seaborn>=0.13",
+]

@@ -1,0 +1,96 @@
+Задание 3
+Размер: 14 993 строк, 11 столбцов
+Первые 5 строк
+           Brand      model  Year  Age     kmDriven Transmission   Owner FuelType PostedDate                                             AdditionInfo    AskPrice
+0          Honda       City  2001   23    98,000 km       Manual  second   Petrol     Nov-24  Honda City v teck in mint condition, valid genuine car,  ₹ 1,95,000
+1         Toyota     Innova  2009   15  190000.0 km       Manual  second   Diesel     Jul-24      Toyota Innova 2.5 G (Diesel) 7 Seater, 2009, Diesel  ₹ 3,75,000
+2     Volkswagen  VentoTest  2010   14    77,246 km       Manual   first   Diesel     Nov-24   Volkswagen Vento 2010-2013 Diesel Breeze, 2010, Diesel  ₹ 1,84,999
+3  Maruti Suzuki      Swift  2017    7    83,500 km       Manual  second   Diesel     Nov-24           Maruti Suzuki Swift 2017 Diesel Good Condition  ₹ 5,65,000
+4  Maruti Suzuki     Baleno  2019    5    45,000 km    Automatic   first   Petrol     Nov-24             Maruti Suzuki Baleno Alpha CVT, 2019, Petrol  ₹ 6,85,000
+Последние 5 строк
+               Brand          model  Year  Age   kmDriven Transmission   Owner FuelType PostedDate                                                 AdditionInfo     AskPrice
+14988  Maruti Suzuki        Wagon-R  2022    2  31,000 km       Manual   first   hybrid     Nov-24  Maruti Suzuki Wagon R LXI CNG Optional, 2022, CNG & Hybrids   ₹ 5,75,000
+14989            BMW             X1  2017    7  45,000 km    Automatic  second   Diesel     Dec-24                          BMW X1 2.0 SDRIVE 20D, 2017, Diesel  ₹ 13,45,000
+14990  Maruti Suzuki  New-gen Swift  2011   13  60,000 km    Automatic  second   Diesel     Nov-24                                  Bahut badhiya new condition   ₹ 1,60,000
+14991           Tata           Zest  2019    5  62,000 km       Manual  second   hybrid     Nov-24             Tata Zest  Revotron 1.2T XE, 2019, CNG & Hybrids   ₹ 3,80,000
+14992  Maruti Suzuki        Celerio  2019    5  18,000 km       Manual  second   hybrid     Dec-24        Maruti Suzuki Celerio CNG VXI MT, 2019, CNG & Hybrids   ₹ 4,50,000
+Типы данных
+<class 'pandas.DataFrame'>
+RangeIndex: 14993 entries, 0 to 14992
+Data columns (total 11 columns):
+ #   Column        Non-Null Count  Dtype
+---  ------        --------------  -----
+ 0   Brand         14993 non-null  str  
+ 1   model         14993 non-null  str  
+ 2   Year          14993 non-null  int64
+ 3   Age           14993 non-null  int64
+ 4   kmDriven      14905 non-null  str  
+ 5   Transmission  14993 non-null  str  
+ 6   Owner         14993 non-null  str  
+ 7   FuelType      14993 non-null  str  
+ 8   PostedDate    14993 non-null  str  
+ 9   AdditionInfo  14993 non-null  str  
+ 10  AskPrice      14993 non-null  str  
+dtypes: int64(2), str(9)
+memory usage: 1.3 MB
+Статистика
+                count unique                                             top   freq        mean       std     min     25%     50%     75%     max
+Brand           14993     43                                   Maruti Suzuki   4615         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+model           14993    436                                         Wagon-R    616         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+Year          14993.0    NaN                                             NaN    NaN  2016.32215  4.343017  1900.0  2014.0  2017.0  2019.0  2024.0
+Age           14993.0    NaN                                             NaN    NaN     7.67785  4.343017     0.0     5.0     7.0    10.0   124.0
+kmDriven        14905   2718                                       65,000 km    295         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+Transmission    14993      2                                       Automatic   7618         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+Owner           14993      2                                          second   7794         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+FuelType        14993      4                                          Petrol   5822         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+PostedDate      14993     13                                          Nov-24  13251         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+AdditionInfo    14993  10676  BMW 3 Series GT 320d Luxury Line, 2015, Diesel     30         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+AskPrice        14993   1616                                      ₹ 4,50,000    221         NaN       NaN     NaN     NaN     NaN     NaN     NaN
+Дубликаты
+997
+После удаления: 13 996 строк
+Задание 4
+ID-столбцы: нет
+AskPrice -> Price_INR, kmDriven -> Mileage_km
+Столбцы: Brand, model, Year, Age, Mileage_km, Transmission, Owner, FuelType, PostedDate, AdditionInfo, Price_INR
+Приведение типов
+              count           mean           std      min       25%       50%       75%         max
+Mileage_km  13909.0   71520.714933  5.834958e+04      0.0   44000.0   66000.0   87000.0    980002.0
+Price_INR   13996.0  979935.125393  1.585758e+06  15000.0  340000.0  560000.0  990000.0  42500000.0
+Задание 5a
+Сохранено: fig1_histogram_mileage.png
+Задание 5b
+Сохранено: fig2_boxplot_price.png
+Задание 5c
+Сохранено: fig3_pie_fueltype.png
+Задание 5d
+Сохранено: fig4_heatmap_correlation.png
+             Year    Age  Mileage_km  Price_INR
+Year        1.000 -1.000      -0.264      0.284
+Age        -1.000  1.000       0.264     -0.284
+Mileage_km -0.264  0.264       1.000     -0.132
+Price_INR   0.284 -0.284      -0.132      1.000
+Задание 5e
+Сохранено: fig5_countplot_transmission_owner.png
+Owner         first  second
+Transmission               
+Automatic      3544    3363
+Manual         3303    3786
+Задание 6
+Mileage_km    87
+Всего пропусков: 87
+Mileage_km: медиана = 66 000
+Пропусков после: 0
+Задание 7
+n = 200
+statistic = 200.9207
+p-value = 2.348e-44
+Нормальность: отклоняется
+Задание 8
+Категориальные признаки: ['Brand', 'model', 'Transmission', 'Owner', 'FuelType', 'PostedDate']
+Итог: 13 996 строк, 504 столбцов
+Dummy-столбцов: 500
+Задание 9
+Сохранено: used_cars_preprocessed.csv
+Размер: 13.63 МБ
+Строк: 13 996; столбцов: 504
