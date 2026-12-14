@@ -222,9 +222,10 @@ print("Нормальность:", "отклоняется" if p_value < 0.05 el
 print("Задание 8")
 categorical = ["Brand", "model", "Transmission", "Owner", "FuelType", "PostedDate"]
 print("Категориальные признаки:", categorical)
-df = pd.get_dummies(df.drop(columns=["AdditionInfo"]), columns=categorical, dtype=int)
+df = pd.get_dummies(df, columns=categorical, dtype=int)
 print(f"Итог: {fmt(len(df))} строк, {df.shape[1]} столбцов")
-print("Dummy-столбцов:", df.shape[1] - 4)
+print("Dummy-столбцов:", df.shape[1] - 5)
+print("AdditionInfo сохранён:", "AdditionInfo" in df.columns)
 
 print("Задание 9")
 df.to_csv(out_csv, index=False)
